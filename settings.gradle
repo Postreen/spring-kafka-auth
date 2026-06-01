@@ -1,0 +1,5 @@
+rootProject.name = 'spring-kafka-auth'
+
+include 'notification-service'
+include 'auth-service'
+

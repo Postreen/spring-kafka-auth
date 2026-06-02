@@ -13,7 +13,7 @@ import ru.emobile.auth.kafka.publisher.impl.mapper.VerificationCodeEventSerializ
 @Slf4j
 @Component
 @ConditionalOnProperty(
-        name = "kafka.client",
+        name = "app.kafka.client",
         havingValue = "spring",
         matchIfMissing = true
 )
@@ -24,7 +24,7 @@ public class SpringKafkaVerificationCodePublisher
     private final KafkaTemplate<String, String> kafkaTemplate;
     private final VerificationCodeEventSerializer serializer;
 
-    @Value("${app.kafka-topic}")
+    @Value("${app.kafka.topic}")
     private String topic;
 
     @Override

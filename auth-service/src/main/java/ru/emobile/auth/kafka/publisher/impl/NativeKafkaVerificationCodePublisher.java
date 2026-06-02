@@ -19,7 +19,7 @@ import java.util.Properties;
 @Slf4j
 @Component
 @ConditionalOnProperty(
-        name = "kafka.client",
+        name = "app.kafka.client",
         havingValue = "native"
 )
 public class NativeKafkaVerificationCodePublisher
@@ -35,7 +35,7 @@ public class NativeKafkaVerificationCodePublisher
             VerificationCodeEventSerializer serializer,
             @Value("${spring.kafka.bootstrap-servers}")
             String bootstrapServers,
-            @Value("${app.kafka-topic}")
+            @Value("${app.kafka.topic}")
             String topic
     ) {
         this.serializer = serializer;

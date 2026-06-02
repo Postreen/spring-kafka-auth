@@ -10,7 +10,7 @@ spring:
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
 
 app:
-  kafka-topic: verification-codes
+  kafka:
+    client: native
+    topic: verification-codes
 
-kafka:
-  client: spring

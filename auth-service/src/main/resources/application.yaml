@@ -10,12 +10,11 @@ spring:
       host: localhost
       port: 6379
 
-app:
-  kafka-topic: verification-codes
-
 jwt:
   secret: c3ByaW5nLWthZmthLWF1dGgtc3ByaW5nLWthZmthLWF1dGgtMjAyNg==
   expiration-ms: 3600000
 
-kafka:
-  client: spring
+app:
+  kafka:
+    client: native
+    topic: verification-codes

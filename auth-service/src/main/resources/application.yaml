@@ -1,16 +1,9 @@
-jwt:
-  secret: c3ByaW5nLWthZmthLWF1dGgtc3ByaW5nLWthZmthLWF1dGgtMjAyNg==
-  expiration-ms: 3600000
-
 spring:
   kafka:
     bootstrap-servers: localhost:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
-    consumer:
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
 
   data:
     redis:
@@ -19,3 +12,7 @@ spring:
 
 app:
   kafka-topic: verification-codes
+
+jwt:
+  secret: c3ByaW5nLWthZmthLWF1dGgtc3ByaW5nLWthZmthLWF1dGgtMjAyNg==
+  expiration-ms: 3600000

@@ -27,5 +27,4 @@ public class VerificationCodeStorageService {
     public void delete(String email) {
         redis.delete(PREFIX + email);
     }
-
 }

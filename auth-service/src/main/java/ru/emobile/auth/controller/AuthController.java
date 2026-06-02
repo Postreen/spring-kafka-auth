@@ -7,9 +7,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import ru.emobile.auth.dto.RequestCodeRequest;
-import ru.emobile.auth.dto.VerifyCodeRequest;
+import ru.emobile.auth.dto.VerificationCodeRequest;
 import ru.emobile.auth.service.AuthService;
-import ru.emobile.auth.service.JwtService;
+import ru.emobile.auth.security.JwtService;
 
 import java.util.Map;
 
@@ -28,7 +28,7 @@ public class AuthController {
     }
 
     @PostMapping("/verify")
-    public ResponseEntity<Map<String, String>> verifyCode(@RequestBody VerifyCodeRequest request) {
+    public ResponseEntity<Map<String, String>> verifyCode(@RequestBody VerificationCodeRequest request) {
         boolean ok = authService.verifyCode(request.email(), request.code());
         if (!ok) return ResponseEntity.status(400).body(Map.of("error", "Invalid or expired code"));
 

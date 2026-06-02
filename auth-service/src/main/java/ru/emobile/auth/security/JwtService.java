@@ -1,4 +1,4 @@
-package ru.emobile.auth.service;
+package ru.emobile.auth.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

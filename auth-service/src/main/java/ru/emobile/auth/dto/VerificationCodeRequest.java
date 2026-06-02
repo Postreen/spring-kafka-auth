@@ -1,6 +1,6 @@
 package ru.emobile.auth.dto;
 
-public record VerifyCodeRequest (
+public record VerificationCodeRequest(
         String email,
         String code
 ){

@@ -7,7 +7,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import ru.emobile.auth.security.JwtFilter;
-import ru.emobile.auth.service.JwtService;
+import ru.emobile.auth.security.JwtService;
 
 @Configuration
 @EnableWebSecurity

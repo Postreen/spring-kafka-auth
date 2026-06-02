@@ -1,6 +1,5 @@
 package ru.emobile.notification.kafka.nativeclient;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
@@ -14,9 +13,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.SmartLifecycle;
 import org.springframework.stereotype.Component;
 import ru.emobile.notification.event.VerificationCodeEvent;
+import ru.emobile.notification.kafka.nativeclient.mapper.VerificationCodeEventMapper;
 import ru.emobile.notification.service.VerificationCodePrinterService;
 
-import java.io.IOException;
 import java.time.Duration;
 import java.util.List;
 import java.util.Properties;
@@ -31,16 +30,22 @@ import java.util.Properties;
 public class NativeKafkaCodeConsumer implements SmartLifecycle {
 
     private final VerificationCodePrinterService printerService;
-    private final ObjectMapper objectMapper;
+    private final VerificationCodeEventMapper mapper;
 
     @Value("${spring.kafka.bootstrap-servers}")
     private String bootstrapServers;
+
+    @Value("${spring.kafka.consumer.group-id}")
+    private String groupId;
+
+    @Value("${spring.kafka.consumer.auto-offset-reset}")
+    private String autoOffsetReset;
 
     @Value("${app.kafka-topic}")
     private String topic;
 
     private volatile boolean running;
-    private KafkaConsumer<String, String> consumer;
+    private volatile KafkaConsumer<String, String> consumer;
     private Thread worker;
 
     @Override
@@ -60,8 +65,11 @@ public class NativeKafkaCodeConsumer implements SmartLifecycle {
         running = false;
         if (consumer != null) consumer.wakeup();
         if (worker != null) {
-            try { worker.join(5000); }
-            catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            try {
+                worker.join(5000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
         log.info("Native Kafka consumer stopped");
     }
@@ -97,8 +105,8 @@ public class NativeKafkaCodeConsumer implements SmartLifecycle {
     private KafkaConsumer<String, String> createConsumer() {
         Properties props = new Properties();
         props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
-        props.put(ConsumerConfig.GROUP_ID_CONFIG, "notification-native-group");
-        props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
+        props.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
+        props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, autoOffsetReset);
         props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
         props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
 
@@ -108,11 +116,7 @@ public class NativeKafkaCodeConsumer implements SmartLifecycle {
     }
 
     private void processRecord(ConsumerRecord<String, String> record) {
-        try {
-            VerificationCodeEvent event = objectMapper.readValue(record.value(), VerificationCodeEvent.class);
-            printerService.sendCode(event.email(), event.code());
-        } catch (IOException e) {
-            log.error("Failed to process Kafka message: {}", record.value(), e);
-        }
+        VerificationCodeEvent event = mapper.fromJson(record.value());
+        printerService.sendCode(event.email(), event.code());
     }
 }

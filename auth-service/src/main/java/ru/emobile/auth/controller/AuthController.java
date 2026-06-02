@@ -3,17 +3,12 @@ package ru.emobile.auth.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import ru.emobile.auth.dto.RequestCodeRequest;
-import ru.emobile.auth.dto.TokenResponse;
-import ru.emobile.auth.dto.VerificationCodeRequest;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
+import ru.emobile.auth.dto.api.EmailRequest;
+import ru.emobile.auth.dto.api.AuthTokenResponse;
+import ru.emobile.auth.dto.api.VerificationCodeRequest;
 import ru.emobile.auth.service.AuthService;
-import ru.emobile.auth.security.JwtService;
-
-import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")
@@ -21,19 +16,21 @@ import java.util.Map;
 public class AuthController {
 
     private final AuthService authService;
-    private final JwtService jwtService;
 
     @PostMapping("/request-code")
-    public ResponseEntity<String> requestCode(@Valid @RequestBody RequestCodeRequest request) {
+    public ResponseEntity<String> requestCode(@Valid @RequestBody EmailRequest request) {
         authService.generateCode(request.email());
         return ResponseEntity.ok("Code requested, check logs.");
     }
 
     @PostMapping("/verify")
-    public ResponseEntity<TokenResponse> verifyCode(@Valid @RequestBody VerificationCodeRequest request) {
-        authService.verifyCode(request.email(), request.code());
+    public AuthTokenResponse verifyCode(@Valid @RequestBody VerificationCodeRequest request) {
+        String token = authService.verifyCodeAndGetToken(request.email(), request.code());
+        return new AuthTokenResponse(token);
+    }
 
-        String token = jwtService.generateToken(request.email());
-        return ResponseEntity.ok(new TokenResponse(token));
+    @GetMapping("/test")
+    public String test(Authentication authentication) {
+        return "Secure. Hello" + authentication.getName();
     }
 }

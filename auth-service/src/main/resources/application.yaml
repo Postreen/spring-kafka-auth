@@ -16,3 +16,6 @@ app:
 jwt:
   secret: c3ByaW5nLWthZmthLWF1dGgtc3ByaW5nLWthZmthLWF1dGgtMjAyNg==
   expiration-ms: 3600000
+
+kafka:
+  client: spring

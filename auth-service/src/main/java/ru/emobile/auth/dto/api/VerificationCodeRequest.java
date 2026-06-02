@@ -1,4 +1,4 @@
-package ru.emobile.auth.dto;
+package ru.emobile.auth.dto.api;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

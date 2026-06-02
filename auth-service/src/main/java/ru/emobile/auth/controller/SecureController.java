@@ -9,9 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/secure")
 public class SecureController {
 
-    @GetMapping("/test")
-    public String test(Authentication authentication) {
-        return "Hello " + authentication.getName();
-    }
+
 
 }

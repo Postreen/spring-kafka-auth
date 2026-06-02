@@ -18,13 +18,16 @@ public class VerificationCodeStorageService {
 
     public void save(String email, String code) {
         redis.opsForValue().set(PREFIX + email, code, Duration.ofMinutes(5));
+        log.debug("Saved verification code for email: {}", email);
     }
 
     public String get(String email) {
+        log.debug("Fetching verification code for email: {}", email);
         return redis.opsForValue().get(PREFIX + email);
     }
 
     public void delete(String email) {
         redis.delete(PREFIX + email);
+        log.debug("Deleted verification code for email: {}", email);
     }
 }

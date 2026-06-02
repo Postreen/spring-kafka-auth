@@ -8,10 +8,6 @@ import org.springframework.stereotype.Service;
 public class VerificationCodePrinterService {
 
     public void sendCode(String email, String code) {
-        System.out.printf(
-                "Verification code for %s: %s%n",
-                email,
-                code
-        );
+        log.info("Verification code for {}: {}", email, code);
     }
 }

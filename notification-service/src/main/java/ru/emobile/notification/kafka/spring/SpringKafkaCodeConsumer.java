@@ -9,6 +9,8 @@ import org.springframework.stereotype.Component;
 import ru.emobile.notification.event.VerificationCodeEvent;
 import ru.emobile.notification.service.VerificationCodePrinterService;
 
+import java.io.IOException;
+
 @Slf4j
 @Component
 @ConditionalOnProperty(
@@ -28,22 +30,13 @@ public class SpringKafkaCodeConsumer {
     )
     public void consume(String message) {
         try {
-            VerificationCodeEvent event =
-                    objectMapper.readValue(
-                            message,
-                            VerificationCodeEvent.class
-                    );
-
-            printerService.sendCode(
-                    event.email(),
-                    event.code()
-            );
-        } catch (Exception e) {
-            log.error(
-                    "Failed to process kafka message: {}",
+            VerificationCodeEvent event = objectMapper.readValue(
                     message,
-                    e
+                    VerificationCodeEvent.class
             );
+            printerService.sendCode(event.email(), event.code());
+        } catch (IOException e) {
+            log.error("Failed to process kafka message: {}", message, e);
         }
     }
 }

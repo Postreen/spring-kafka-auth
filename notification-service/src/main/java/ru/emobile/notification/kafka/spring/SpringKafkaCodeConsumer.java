@@ -27,9 +27,7 @@ public class SpringKafkaCodeConsumer {
             groupId = "${spring.kafka.consumer.group-id}"
     )
     public void consume(String message) {
-
         try {
-
             VerificationCodeEvent event =
                     objectMapper.readValue(
                             message,
@@ -40,9 +38,7 @@ public class SpringKafkaCodeConsumer {
                     event.email(),
                     event.code()
             );
-
         } catch (Exception e) {
-
             log.error(
                     "Failed to process kafka message: {}",
                     message,

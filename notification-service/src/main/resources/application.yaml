@@ -13,4 +13,4 @@ app:
   kafka-topic: verification-codes
 
 kafka:
-  client: native
+  client: spring

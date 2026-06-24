@@ -3,11 +3,10 @@ package ru.emobile.auth.kafka.publish;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.test.context.SpringBootTest;
 import ru.emobile.auth.AuthServiceApplication;
-import ru.emobile.auth.kafka.publisher.VerificationCodePublisher;
+import ru.emobile.auth.infrastructure.kafka.publisher.VerificationCodePublisher;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 

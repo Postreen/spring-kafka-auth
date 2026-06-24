@@ -2,7 +2,7 @@ package ru.emobile.auth.security;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import ru.emobile.auth.security.JwtService;
+import ru.emobile.auth.infrastructure.security.JwtService;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;

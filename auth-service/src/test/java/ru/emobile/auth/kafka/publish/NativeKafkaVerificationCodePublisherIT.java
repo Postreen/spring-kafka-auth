@@ -6,7 +6,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.kafka.KafkaContainer;
 import org.testcontainers.utility.DockerImageName;
 import ru.emobile.auth.dto.kafka.VerificationCodeEvent;
-import ru.emobile.auth.kafka.publisher.NativeKafkaVerificationCodePublisher;
+import ru.emobile.auth.infrastructure.kafka.publisher.NativeKafkaVerificationCodePublisher;
 import ru.emobile.auth.support.KafkaTestSupport;
 import ru.emobile.auth.support.SerializerFactory;
 

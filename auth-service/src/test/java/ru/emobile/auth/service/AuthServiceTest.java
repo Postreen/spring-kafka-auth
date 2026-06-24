@@ -7,21 +7,24 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import ru.emobile.auth.domain.generator.VerificationCodeGenerator;
+import ru.emobile.auth.domain.service.AuthService;
 import ru.emobile.auth.dto.kafka.VerificationCodeEvent;
 import ru.emobile.auth.exception.CodeNotFoundException;
 import ru.emobile.auth.exception.InvalidCodeException;
-import ru.emobile.auth.kafka.publisher.VerificationCodePublisher;
-import ru.emobile.auth.security.JwtService;
-import ru.emobile.auth.service.generator.VerificationCodeGenerator;
+import ru.emobile.auth.infrastructure.kafka.publisher.VerificationCodePublisher;
+import ru.emobile.auth.infrastructure.redis.VerificationCodeStorageService;
+import ru.emobile.auth.infrastructure.security.JwtService;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class AuthServiceTest {
 
     @Mock
-    private VerificationCodeRepository storage;
+    private VerificationCodeStorageService storage;
 
     @Mock
     private VerificationCodeGenerator generator;

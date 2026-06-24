@@ -9,12 +9,12 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import ru.emobile.auth.domain.service.AuthService;
 import ru.emobile.auth.dto.api.EmailRequest;
 import ru.emobile.auth.dto.api.VerificationCodeRequest;
 import ru.emobile.auth.exception.CodeNotFoundException;
 import ru.emobile.auth.exception.InvalidCodeException;
-import ru.emobile.auth.security.JwtService;
-import ru.emobile.auth.service.AuthService;
+import ru.emobile.auth.infrastructure.security.JwtService;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;

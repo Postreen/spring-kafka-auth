@@ -3,12 +3,11 @@ package ru.emobile.auth.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import ru.emobile.auth.dto.api.AuthTokenResponse;
 import ru.emobile.auth.dto.api.EmailRequest;
 import ru.emobile.auth.dto.api.VerificationCodeRequest;
-import ru.emobile.auth.service.AuthService;
+import ru.emobile.auth.domain.service.AuthService;
 
 @RestController
 @RequestMapping("/auth")

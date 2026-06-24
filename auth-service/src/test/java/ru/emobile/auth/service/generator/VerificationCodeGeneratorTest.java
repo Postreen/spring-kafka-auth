@@ -2,7 +2,7 @@ package ru.emobile.auth.service.generator;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import ru.emobile.auth.service.generator.VerificationCodeGenerator;
+import ru.emobile.auth.domain.generator.VerificationCodeGenerator;
 
 import static org.junit.jupiter.api.Assertions.*;
 

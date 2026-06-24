@@ -8,10 +8,11 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.test.util.ReflectionTestUtils;
 import ru.emobile.auth.dto.kafka.VerificationCodeEvent;
-import ru.emobile.auth.kafka.publisher.SpringKafkaVerificationCodePublisher;
-import ru.emobile.auth.kafka.publisher.mapper.VerificationCodeEventSerializer;
+import ru.emobile.auth.infrastructure.kafka.mapper.VerificationCodeEventSerializer;
+import ru.emobile.auth.infrastructure.kafka.publisher.SpringKafkaVerificationCodePublisher;
 
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class SpringKafkaVerificationCodePublisherTest {

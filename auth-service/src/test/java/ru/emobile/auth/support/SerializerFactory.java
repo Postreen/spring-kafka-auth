@@ -1,7 +1,7 @@
 package ru.emobile.auth.support;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import ru.emobile.auth.kafka.publisher.mapper.VerificationCodeEventSerializer;
+import ru.emobile.auth.infrastructure.kafka.mapper.VerificationCodeEventSerializer;
 
 public class SerializerFactory {
 

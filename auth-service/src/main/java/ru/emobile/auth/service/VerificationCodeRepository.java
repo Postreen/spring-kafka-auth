@@ -10,24 +10,29 @@ import java.time.Duration;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class VerificationCodeStorageService {
+public class VerificationCodeRepository {
 
-    private final StringRedisTemplate redis;
+    private final StringRedisTemplate redisTemplate;
 
-    private static final String PREFIX = "code:";
+    private static final Duration CODE_TTL = Duration.ofMinutes(5);
+    private static final String CODE_PREFIX = "code:";
 
     public void save(String email, String code) {
-        redis.opsForValue().set(PREFIX + email, code, Duration.ofMinutes(5));
+        redisTemplate.opsForValue().set(key(email), code, CODE_TTL);
         log.debug("Saved verification code for email: {}", email);
     }
 
     public String get(String email) {
         log.debug("Fetching verification code for email: {}", email);
-        return redis.opsForValue().get(PREFIX + email);
+        return redisTemplate.opsForValue().get(key(email));
     }
 
     public void delete(String email) {
-        redis.delete(PREFIX + email);
+        redisTemplate.delete(key(email));
         log.debug("Deleted verification code for email: {}", email);
+    }
+
+    private String key(String email) {
+        return CODE_PREFIX + email;
     }
 }

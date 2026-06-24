@@ -15,7 +15,7 @@ import ru.emobile.auth.service.generator.VerificationCodeGenerator;
 @RequiredArgsConstructor
 public class AuthService {
 
-    private final VerificationCodeStorageService storage;
+    private final VerificationCodeRepository storage;
     private final VerificationCodeGenerator generator;
     private final VerificationCodePublisher publisher;
     private final JwtService jwtService;

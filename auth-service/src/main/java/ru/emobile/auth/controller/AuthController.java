@@ -32,7 +32,7 @@ public class AuthController implements AuthApi {
     }
 
     @GetMapping("/test")
-    public String test(Authentication authentication) {
-        return "Secure. Hello " + authentication.getName();
+    public String test() {
+        return "Secure. Hello ";
     }
 }

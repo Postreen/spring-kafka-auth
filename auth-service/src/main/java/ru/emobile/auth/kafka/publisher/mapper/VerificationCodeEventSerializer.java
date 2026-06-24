@@ -1,4 +1,4 @@
-package ru.emobile.auth.kafka.publisher.impl.mapper;
+package ru.emobile.auth.kafka.publisher.mapper;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;

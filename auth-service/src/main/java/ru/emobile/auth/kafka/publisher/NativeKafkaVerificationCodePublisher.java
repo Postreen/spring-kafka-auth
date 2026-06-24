@@ -1,4 +1,4 @@
-package ru.emobile.auth.kafka.publisher.impl;
+package ru.emobile.auth.kafka.publisher;
 
 import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
@@ -11,8 +11,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import ru.emobile.auth.dto.kafka.VerificationCodeEvent;
 import ru.emobile.auth.exception.KafkaSendException;
-import ru.emobile.auth.kafka.publisher.VerificationCodePublisher;
-import ru.emobile.auth.kafka.publisher.impl.mapper.VerificationCodeEventSerializer;
+import ru.emobile.auth.kafka.publisher.mapper.VerificationCodeEventSerializer;
 
 import java.util.Properties;
 

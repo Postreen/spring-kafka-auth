@@ -1,4 +1,4 @@
-package ru.emobile.auth.kafka.publish;
+package ru.emobile.auth.infrastructure.kafka.publish;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

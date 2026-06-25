@@ -1,4 +1,4 @@
-package ru.emobile.auth.service.generator;
+package ru.emobile.auth.domain.generator;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

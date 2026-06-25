@@ -1,4 +1,4 @@
-package ru.emobile.auth.security;
+package ru.emobile.auth.infrastructure.security;
 
 import jakarta.servlet.FilterChain;
 import org.junit.jupiter.api.AfterEach;

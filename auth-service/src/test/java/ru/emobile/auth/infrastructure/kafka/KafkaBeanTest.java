@@ -1,4 +1,4 @@
-package ru.emobile.auth.kafka.publish;
+package ru.emobile.auth.infrastructure.kafka;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;

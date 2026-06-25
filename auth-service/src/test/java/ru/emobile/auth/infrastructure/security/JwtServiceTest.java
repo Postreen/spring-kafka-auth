@@ -1,4 +1,4 @@
-package ru.emobile.auth.security;
+package ru.emobile.auth.infrastructure.security;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
